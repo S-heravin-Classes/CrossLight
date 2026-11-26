@@ -58,7 +58,7 @@ void loop() {
        break;
        case 5:
        // State Auto4
-        if(j>3) j=0;
+        if(j>4) j=0;
        //Read Analog value
         wait=map(analogRead(potPin[j]),0,1023,10000,300000);
         if(debug) Serial.print(",");
@@ -93,14 +93,14 @@ void loop() {
   
 }
 void setLight(int CrosState) {
-  bool state[6][8]={{1,0,0,1,0,1,0,1},
-                  {0,1,1,0,0,1,0,1},
-                  {0,1,0,1,1,0,0,1},
-                  {0,1,0,1,0,1,1,0},
-                  {1,0,0,1,1,0,0,1},
-                  {0,1,1,0,0,1,1,0}};
-  int pinMap[]={A5,2,3,4,5,6,7,8};
-  for(i=0;i<8;i++){
+  bool state[6][4]={{1,0,0,0},
+                    {0,1,0,0},
+                    {0,0,1,0},
+                    {0,0,0,1},
+                    {1,0,1,0},
+                    {0,1,0,1}};
+  int pinMap[]={5,6,7,8};
+  for(i=0;i<4;i++){
     digitalWrite(pinMap[i],state[CrosState][i]);
     if(debug) Serial.print(",");
     if(debug) Serial.print(state[CrosState][i]);
