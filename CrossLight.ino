@@ -5,6 +5,7 @@ unsigned long wait=3000;
 long PVM=0;
 int AnalogVal;
 bool debug=1;
+int Police;
 void setup() {
   Serial.begin(115200);
   Serial.print("Booting UP");
@@ -23,7 +24,7 @@ void setup() {
 }
 
 void loop() {
-  int j,Police;
+  int j;
 // Write To OutPut
     //if(debug) Serial.print("J=");
     if(debug) Serial.print(j);
@@ -93,14 +94,14 @@ void loop() {
   
 }
 void setLight(int CrosState) {
-  bool state[6][8]={{1,0,0,1,0,1,0,1},
-                  {0,1,1,0,0,1,0,1},
-                  {0,1,0,1,1,0,0,1},
-                  {0,1,0,1,0,1,1,0},
-                  {1,0,0,1,1,0,0,1},
-                  {0,1,1,0,0,1,1,0}};
-  int pinMap[]={A5,2,3,4,5,6,7,8};
-  for(i=0;i<8;i++){
+  bool state[6][4]={{1,0,0,0},
+                    {0,1,0,0},
+                    {0,0,1,0},
+                    {0,0,0,1},
+                    {1,0,1,0},
+                    {0,1,0,1}};
+  int pinMap[]={5,6,7,8};
+  for(i=0;i<4;i++){
     digitalWrite(pinMap[i],state[CrosState][i]);
     if(debug) Serial.print(",");
     if(debug) Serial.print(state[CrosState][i]);
@@ -113,7 +114,6 @@ int policeStatusRead() {
   int IV=12;
   int Auto4=13;
   int Auto2=0;
-  int Police;
   if(!digitalRead(Auto4)) Police=5;
     else if(!digitalRead(Auto2)) Police=6;
     else if(!digitalRead(I)) Police=1;
