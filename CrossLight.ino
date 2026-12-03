@@ -33,7 +33,7 @@ void loop() {
     if(debug) Serial.print(",");
     if(debug) Serial.print(Police);
     // Read Police Key State 
-    Police=policeStatusRead();
+    policeStatusRead();
 
     //Select Allow Way with Police Key State
     switch (Police){
@@ -107,7 +107,7 @@ void setLight(int CrosState) {
     if(debug) Serial.print(state[CrosState][i]);
   }
 }
-int policeStatusRead() {
+void policeStatusRead() {
   int I=9;
   int II=10;
   int III=11;
@@ -120,5 +120,4 @@ int policeStatusRead() {
     else if(!digitalRead(II)) Police=2;
     else if(!digitalRead(III)) Police=3;
     else if(!digitalRead(IV)) Police=4;
-  return Police;
 }
