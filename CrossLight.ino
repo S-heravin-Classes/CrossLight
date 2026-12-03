@@ -34,6 +34,7 @@ void loop() {
     if(debug) Serial.print(Police);
     // Read Police Key State 
     policeStatusRead();
+    
 
     //Select Allow Way with Police Key State
     switch (Police){
@@ -120,4 +121,43 @@ void policeStatusRead() {
     else if(!digitalRead(II)) Police=2;
     else if(!digitalRead(III)) Police=3;
     else if(!digitalRead(IV)) Police=4;
+}
+void CenterialCommandRead(){
+  char command;
+  if(Serial.available()>0){
+    command=Serial.read();
+    switch(command){
+      case 'n':
+      Police=1;
+      Serial.println("North Commited");
+      break;
+      case 'e':
+      case 'E':
+      Police=2;
+      Serial.println("East Commited");
+      break;
+      case 's':
+      case 'S':
+      Police=3;
+      Serial.println("South Commited");
+      break;
+      case 'w':
+      case 'W':
+      Police=4;
+      Serial.println("West Commited");
+      break;
+      case 'a':
+      case 'A':
+      if(Serial.available()>0){
+        command=Serial.read();
+        if(command=='4') Police=5;
+        else if(command=='2') Police=6;
+        else Serial.println("Invalid Input");
+      }else{
+        Serial.println("Invalid Input");
+      }
+      default:
+      Serial.println("Invalid Input");
+    }
+  }
 }
